@@ -1,0 +1,108 @@
+---
+title: "Markdown - Code Chuncks"
+author: "Felipe Duarte"
+date: "2026-12-16"
+output: html_document
+---
+
+O *Code chunck* por padrão exibe dois blocos:
+
++ 1º célula: é o bloco de código ou bloco de instrução
++ 2º célula: é o resultado da instrução
+
+Exemplo:\
+```Exemplo```
+
+```{r}
+"exemplo"
+```
+
+
+**Bloco de execução**\
+`{r}`: um simples bloco de execução;\
+`{r setup}`: bloco de configuração que roda primeiro preparando o ambiente, carregando pacotes, instalando bibliotecas, definindo variáveis;\
+`{r biblioteca}` é possível criar um nome de identificação.\
+Exemplo:\
+`{r setup, biblioteca, include=FALSE}`
+
+**eval**: exibe e executa o bloco (se `TRUE` ou por *deafult*), se (`FALSE`) exibe mas não executa
+```{r, eval=TRUE}
+0 / 0   # {r}: executa se verdadeiro (default)
+```
+
+```{r, eval=FALSE}
+0 / "A"  # {r, eval=FALSE}: não executa se falso
+```
+
+
+
+
+
+
+**`include`**\
+`{r, include=TRUE|FALSE}`: inclui a saída do bloco;\
+
+```{r}
+4+1
+```
+ 
+
+```{r, include=TRUE}
+4+5
+```
+`false`: se falso, não inclui o comando no arqui
+```{r, include=FALSE}
+4+5
+```
+
+### Opção **`warnings`**
+`true`: exibe alertas
+```{r, warning=TRUE}
+library(tidyverse)
+```
+`false`: oculta alertas
+```{r, warning=FALSE}
+library(tidyverse)
+```
+
+### Opção **`echo`**
+`true`: exibe o comando
+```{r, echo=TRUE}
+sum(1:3)
+```
+`false`: oculta o comando
+```{r, echo=FALSE}
+sum(1:3) 
+```
+
+Opção **`error`**\
+`true`: exibe mensagens de erro
+```{r, error=TRUE}
+```
+`false`: oculta mensagens de erro
+```{r, error=FALSE}
+```
+
+Opção **`fig.`**\
+`fig.width=`: comprimento\
+`fig.height=`: altura\
+`fig.cap=`: legenda\
+`out.width=`: % de espaço da imagem ocupado no documento\
+`fig.align=` alinhamento
+
++ Exemplo 1: opções como parâmetros
+`{r grafico-carros, echo=FALSE, fig.width=6, fig.height=4, fig.cap="Relação entre velocidade e distância de parada."}`
+```{r grafico-carros, echo=TRUE, fig.cap="Relação entre velocidade e distância de parada.", fig.height=4, fig.width=6}
+plot(cars)
+```
+
++ Exemplo 2: opções como instruções
+
+```{r}
+#| label: fig-cars
+#| echo: true
+#| fig-align: center
+#| fig-cap: Relação entre velocidade e distância de parada.
+#| out-width: 25%
+knitr::include_graphics("Rlogo.svg")
+```
