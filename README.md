@@ -7,6 +7,10 @@
 
 ## Referências
 
+### Documentação
+
+---
+
 ### eBooks
 + [R Markdown: The Definitive Guide](https://pkg.yihui.org/rmarkdown-book/)
 + [R para Ciência de Dados (2ª edição)](https://pt.r4ds.hadley.nz/)
@@ -54,4 +58,5 @@
 + [R Brasil](https://t.me/+4zuqpv9hSctmZGZh)
 + [R e Rstudio](https://t.me/R_humanidades)
 
-## Gráficos[The R Graph Gallery](https://r-graph-gallery.com/)
+## Gráficos
++ [The R Graph Gallery](https://r-graph-gallery.com/)
