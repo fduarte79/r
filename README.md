@@ -1,6 +1,6 @@
 ---
 
-**Code Chunks**\
+**Code Chunks**
 [Introdução](conteudos/code_chuncks/introducao.Rmd)
 
 ---
