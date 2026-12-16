@@ -1,0 +1,88 @@
+---
+title: "Code Chunck para arquivos R Markdown"
+author: "Felipe Duarte"
+date: "r.Sys.Date()"
+output: html_document
+editor_options: 
+  chunk_output_type: inline
+---
+
+### Bloco de execução
++ `{r}`: um simples bloco de execução;
+   + `{r setup}`: se usado logo após, caracteriza como um bloco de configuração que roda primeiro preparando o ambiente, carregando pacotes, instalando bibliotecas, definindo variáveis globais;
+   + `{r biblioteca}` é possível criar um nome de identificação
+   + Exemplo: `{r setup, biblioteca, include=FALSE}`
+
+### Opção **`eval`**
+`true`: se verdadeiro, o trecho deve ser executado
+```{r, eval=TRUE}
+4+5
+```
+
+`false`: se falso, o trecho deve não deve ser executado
+```{r, eval=FALSE}
+4+5
+```
+
+### Opção **`include`**
+`true`: se verdadeiro, inclui o comando no arquivo;
+```{r, include=TRUE}
+4+5
+```
+`false`: se falso, não inclui o comando no arquivo;
+```{r, include=FALSE}
+4+5
+```
+
+### Opção **`warnings`**
+`true`: exibe alertas
+```{r, warning=TRUE}
+library(tidyverse)
+```
+`false`: oculta alertas
+```{r, warning=FALSE}
+library(tidyverse)
+```
+
+### Opção **`echo`**
+`true`: exibe o comando
+```{r, echo=TRUE}
+sum(1:3)
+```
+`false`: oculta o comando
+```{r, echo=FALSE}
+sum(1:3) 
+```
+
+### Opção **`error`**
+`true`: exibe mensagens de erro
+```{r, error=TRUE}
+```
+`false`: oculta mensagens de erro
+```{r, error=FALSE}
+```
+
+### Opção **`fig.`**
+
+`fig.width=`: comprimento\
+`fig.height=`: altura\
+`fig.cap=`: legenda\
+`out.width=`: % de espaço da imagem ocupado no documento\
+`fig.align=` alinhamento
+
++ Exemplo 1: opções como parâmetros
+`{r grafico-carros, echo=FALSE, fig.width=6, fig.height=4, fig.cap="Relação entre velocidade e distância de parada."}`
+```{r grafico-carros, echo=TRUE, fig.cap="Relação entre velocidade e distância de parada.", fig.height=4, fig.width=6}
+plot(cars)
+```
+
++ Exemplo 2: opções como instruções
+
+```{r}
+#| label: fig-cars
+#| echo: true
+#| fig-align: center
+#| fig-cap: Relação entre velocidade e distância de parada.
+#| out-width: 25%
+knitr::include_graphics("Rlogo.svg")
+```
